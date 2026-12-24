@@ -1,0 +1,103 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Client.ViewModels"
+             xmlns:dto="using:Client.DTOs"
+             x:Class="Client.Views.IngredientsView"
+             x:DataType="vm:IngredientsViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*"
+          Margin="10">
+
+        <!-- Rubrik -->
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,Auto"
+              Margin="0,10,0,20">
+
+            <TextBlock Text="Råvaror"
+                       FontSize="24"
+                       FontWeight="SemiBold"
+                       Foreground="#593D32"/>
+
+            <Button Grid.Column="1"
+                    Content="Uppdatera lista"
+                    Command="{Binding LoadIngredientsCommand}"
+                    Background="#593D32"
+                    Foreground="White"
+                    Padding="16,8"/>
+        </Grid>
+
+        <!-- Felmeddelande -->
+        <TextBlock Grid.Row="1"
+                   Text="{Binding ErrorMessage}"
+                   Foreground="Red"
+                   Margin="0,0,0,10"/>
+
+        <!-- Kolumnrubriker -->
+        <Border Grid.Row="2"
+                Background="#E9DDD3"
+                Padding="12">
+
+            <Grid ColumnDefinitions="2*,3*,2*,3*">
+
+                <TextBlock Text="Artikelnummer"
+                           FontWeight="Bold"/>
+
+                <TextBlock Grid.Column="1"
+                           Text="Råvara"
+                           FontWeight="Bold"/>
+
+                <TextBlock Grid.Column="2"
+                           Text="Pris/kg (kr)"
+                           FontWeight="Bold"/>
+
+                <TextBlock Grid.Column="3"
+                           Text="Leverantör"
+                           FontWeight="Bold"/>
+
+            </Grid>
+        </Border>
+
+        <!-- Lista med råvaror -->
+        <ScrollViewer Grid.Row="3">
+
+            <ItemsControl ItemsSource="{Binding Ingredients}">
+
+                <ItemsControl.ItemTemplate>
+
+                    <DataTemplate x:DataType="dto:IngredientListDto">
+
+                        <Border Background="White"
+                                BorderBrush="#E9DDD3"
+                                BorderThickness="0,0,0,1"
+                                Padding="12">
+
+                            <Grid ColumnDefinitions="2*,3*,2*,3*">
+
+                                <TextBlock Text="{Binding ArticleNumber}"/>
+
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding Name}"
+                                           TextWrapping="Wrap"/>
+
+                                <TextBlock Grid.Column="2"
+                                           Text="{Binding PricePerKg,
+                                           StringFormat='{}{0:F2}'}"/>
+
+                                <TextBlock Grid.Column="3"
+                                           Text="{Binding SupplierName}"
+                                           TextWrapping="Wrap"/>
+
+                            </Grid>
+
+                        </Border>
+
+                    </DataTemplate>
+
+                </ItemsControl.ItemTemplate>
+
+            </ItemsControl>
+
+        </ScrollViewer>
+
+    </Grid>
+</UserControl>

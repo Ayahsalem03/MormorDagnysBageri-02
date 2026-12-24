@@ -39,6 +39,8 @@ public partial class App : Application
 
             collection.AddApplicationServices(connectionString);
 
+            collection.AddSingleton<SuppliersViewModel>();
+            collection.AddSingleton<IngredientsViewModel>();
             collection.AddSingleton<MainViewModel>();
 
             _serviceProvider = collection.BuildServiceProvider();
