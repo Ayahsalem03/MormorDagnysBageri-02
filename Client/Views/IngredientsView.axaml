@@ -5,7 +5,7 @@
              x:Class="Client.Views.IngredientsView"
              x:DataType="vm:IngredientsViewModel">
 
-    <Grid RowDefinitions="Auto,Auto,Auto,*"
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*"
           Margin="10">
 
         <!-- Rubrik -->
@@ -26,18 +26,156 @@
                     Padding="16,8"/>
         </Grid>
 
-        <!-- Felmeddelande -->
-        <TextBlock Grid.Row="1"
-                   Text="{Binding ErrorMessage}"
-                   Foreground="Red"
-                   Margin="0,0,0,10"/>
+        <!-- Formulär för ny råvara -->
+        <StackPanel Grid.Row="1" Spacing="8">
+
+            <Expander Header="Lägg till råvara"
+                      IsVisible="{Binding !ShowEditForm}"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Stretch">
+
+                <StackPanel Spacing="10" Margin="10">
+
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="10">
+
+                        <TextBox PlaceholderText="Råvarans namn *"
+                                 MaxLength="80"
+                                 Text="{Binding Name}"/>
+
+                        <TextBox Grid.Column="1"
+                                 PlaceholderText="Artikelnummer"
+                                 MaxLength="15"
+                                 Text="{Binding ArticleNumber}"/>
+
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="10">
+
+                        <TextBox PlaceholderText="Pris per kg *"
+                                 Text="{Binding PricePerKg}"/>
+
+                        <ComboBox Grid.Column="1"
+                                  PlaceholderText="Välj leverantör *"
+                                  HorizontalAlignment="Stretch"
+                                  ItemsSource="{Binding SupplierViewModel.Suppliers}"
+                                  SelectedItem="{Binding SelectedSupplier, Mode=TwoWay}">
+
+                            <ComboBox.ItemTemplate>
+
+                                <DataTemplate x:DataType="dto:SupplierListDto">
+
+                                    <TextBlock Text="{Binding Name}"/>
+
+                                </DataTemplate>
+
+                            </ComboBox.ItemTemplate>
+
+                        </ComboBox>
+
+                    </Grid>
+
+                    <Button Content="Spara råvara"
+                            Command="{Binding AddIngredientCommand}"
+                            Background="#593D32"
+                            Foreground="White"
+                            Padding="16,8"/>
+
+                </StackPanel>
+
+            </Expander>
+
+            <!-- Felmeddelande -->
+            <TextBlock Text="{Binding ErrorMessage}"
+                       Foreground="Red"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,10"/>
+
+        </StackPanel>
+
+        <!-- Formulär för redigering -->
+        <Border Grid.Row="2"
+                IsVisible="{Binding ShowEditForm}"
+                Background="#F1E7DE"
+                CornerRadius="5"
+                Padding="15"
+                Margin="0,0,0,15">
+
+            <StackPanel Spacing="10">
+
+                <TextBlock Text="Redigera råvara"
+                           FontSize="18"
+                           FontWeight="SemiBold"
+                           Foreground="#593D32"/>
+
+                <TextBlock Text="{Binding EditIngredientName}"
+                           FontSize="16"
+                           FontWeight="Bold"/>
+
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="10">
+
+                    <StackPanel Spacing="5">
+
+                        <TextBlock Text="Pris per kg (kr)"/>
+
+                        <TextBox PlaceholderText="Ange nytt pris"
+                                 Text="{Binding EditPrice}"/>
+
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1"
+                                Spacing="5">
+
+                        <TextBlock Text="Leverantör"/>
+
+                        <ComboBox PlaceholderText="Välj leverantör"
+                                  HorizontalAlignment="Stretch"
+                                  ItemsSource="{Binding SupplierViewModel.Suppliers}"
+                                  SelectedItem="{Binding EditSupplier, Mode=TwoWay}">
+
+                            <ComboBox.ItemTemplate>
+
+                                <DataTemplate x:DataType="dto:SupplierListDto">
+
+                                    <TextBlock Text="{Binding Name}"/>
+
+                                </DataTemplate>
+
+                            </ComboBox.ItemTemplate>
+
+                        </ComboBox>
+
+                    </StackPanel>
+
+                </Grid>
+
+                <StackPanel Orientation="Horizontal"
+                            Spacing="10">
+
+                    <Button Content="Spara ändringar"
+                            Command="{Binding UpdateIngredientCommand}"
+                            Background="#593D32"
+                            Foreground="White"
+                            Padding="16,8"/>
+
+                    <Button Content="Avbryt"
+                            Command="{Binding CancelEditCommand}"
+                            Padding="16,8"/>
+
+                </StackPanel>
+
+            </StackPanel>
+
+        </Border>
 
         <!-- Kolumnrubriker -->
-        <Border Grid.Row="2"
+        <Border Grid.Row="3"
                 Background="#E9DDD3"
                 Padding="12">
 
-            <Grid ColumnDefinitions="2*,3*,2*,3*">
+            <Grid ColumnDefinitions="2*,3*,2*,3*,100">
 
                 <TextBlock Text="Artikelnummer"
                            FontWeight="Bold"/>
@@ -54,11 +192,17 @@
                            Text="Leverantör"
                            FontWeight="Bold"/>
 
+                <TextBlock Grid.Column="4"
+                           Text="Åtgärd"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"/>
+
             </Grid>
+
         </Border>
 
         <!-- Lista med råvaror -->
-        <ScrollViewer Grid.Row="3">
+        <ScrollViewer Grid.Row="4">
 
             <ItemsControl ItemsSource="{Binding Ingredients}">
 
@@ -71,21 +215,33 @@
                                 BorderThickness="0,0,0,1"
                                 Padding="12">
 
-                            <Grid ColumnDefinitions="2*,3*,2*,3*">
+                            <Grid ColumnDefinitions="2*,3*,2*,3*,100">
 
-                                <TextBlock Text="{Binding ArticleNumber}"/>
+                                <TextBlock Text="{Binding ArticleNumber}"
+                                           VerticalAlignment="Center"/>
 
                                 <TextBlock Grid.Column="1"
                                            Text="{Binding Name}"
-                                           TextWrapping="Wrap"/>
+                                           TextWrapping="Wrap"
+                                           VerticalAlignment="Center"/>
 
                                 <TextBlock Grid.Column="2"
-                                           Text="{Binding PricePerKg,
-                                           StringFormat='{}{0:F2}'}"/>
+                                           Text="{Binding PricePerKg, StringFormat='{}{0:F2}'}"
+                                           VerticalAlignment="Center"/>
 
                                 <TextBlock Grid.Column="3"
                                            Text="{Binding SupplierName}"
-                                           TextWrapping="Wrap"/>
+                                           TextWrapping="Wrap"
+                                           VerticalAlignment="Center"/>
+
+                                <Button Grid.Column="4"
+                                        Content="Redigera"
+                                        Background="#593D32"
+                                        Foreground="White"
+                                        Padding="12,6"
+                                        HorizontalAlignment="Center"
+                                        Command="{ReflectionBinding $parent[UserControl].DataContext.EditIngredientCommand}"
+                                        CommandParameter="{Binding}"/>
 
                             </Grid>
 

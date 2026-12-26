@@ -5,7 +5,7 @@
              x:Class="Client.Views.SuppliersView"
              x:DataType="vm:SuppliersViewModel">
 
-    <Grid RowDefinitions="Auto,Auto,Auto,*"
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*"
           Margin="10">
 
         <!-- Rubrik -->
@@ -26,18 +26,114 @@
                     Padding="16,8"/>
         </Grid>
 
-        <!-- Felmeddelande -->
-        <TextBlock Grid.Row="1"
-                   Text="{Binding ErrorMessage}"
-                   Foreground="Red"
-                   Margin="0,0,0,10"/>
+        <!-- Formulär för ny leverantör -->
+        <StackPanel Grid.Row="1" Spacing="8">
+
+            <Expander Header="Lägg till leverantör"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Stretch">
+
+                <StackPanel Spacing="10" Margin="10">
+
+                    <Grid ColumnDefinitions="*,*,*"
+                          ColumnSpacing="10">
+
+                        <TextBox PlaceholderText="Leverantörens namn *"
+                                 MaxLength="80"
+                                 Text="{Binding Name}"/>
+
+                        <TextBox Grid.Column="1"
+                                 PlaceholderText="Kontaktperson"
+                                 MaxLength="80"
+                                 Text="{Binding ContactPerson}"/>
+
+                        <TextBox Grid.Column="2"
+                                 PlaceholderText="Telefon"
+                                 MaxLength="20"
+                                 Text="{Binding Phone}"/>
+
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*,*"
+                          ColumnSpacing="10">
+
+                        <TextBox PlaceholderText="E-post"
+                                 MaxLength="128"
+                                 Text="{Binding Email}"/>
+
+                        <TextBox Grid.Column="1"
+                                 PlaceholderText="Gatuadress"
+                                 MaxLength="100"
+                                 Text="{Binding Street}"/>
+
+                        <TextBox Grid.Column="2"
+                                 PlaceholderText="Postnummer"
+                                 MaxLength="10"
+                                 Text="{Binding PostalCode}"/>
+
+                    </Grid>
+
+                    <TextBox PlaceholderText="Stad"
+                             MaxLength="50"
+                             Text="{Binding City}"/>
+
+                    <Button Content="Spara leverantör"
+                            Command="{Binding AddSupplierCommand}"
+                            Background="#593D32"
+                            Foreground="White"
+                            Padding="16,8"/>
+
+                </StackPanel>
+
+            </Expander>
+
+            <!-- Felmeddelande -->
+            <TextBlock Text="{Binding ErrorMessage}"
+                       Foreground="Red"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,10"/>
+
+        </StackPanel>
+
+        <!-- Bekräfta borttagning -->
+        <Border Grid.Row="2"
+                IsVisible="{Binding ShowConfirmation}"
+                Background="#FCE8E6"
+                CornerRadius="5"
+                Padding="15"
+                Margin="0,0,0,15">
+
+            <Grid ColumnDefinitions="*,Auto,Auto"
+                  ColumnSpacing="10">
+
+                <TextBlock Text="{Binding ConfirmationMessage}"
+                           VerticalAlignment="Center"
+                           TextWrapping="Wrap"
+                           FontWeight="SemiBold"
+                           Foreground="#8B2525"/>
+
+                <Button Grid.Column="1"
+                        Content="Ja, ta bort"
+                        Command="{Binding ConfirmDeleteCommand}"
+                        Background="#B33A3A"
+                        Foreground="White"
+                        Padding="15,8"/>
+
+                <Button Grid.Column="2"
+                        Content="Avbryt"
+                        Command="{Binding CancelDeleteCommand}"
+                        Padding="15,8"/>
+
+            </Grid>
+
+        </Border>
 
         <!-- Kolumnrubriker -->
-        <Border Grid.Row="2"
+        <Border Grid.Row="3"
                 Background="#E9DDD3"
                 Padding="12">
 
-            <Grid ColumnDefinitions="2*,2*,2*,3*,2*">
+            <Grid ColumnDefinitions="2*,2*,2*,3*,2*,90">
 
                 <TextBlock Text="Leverantör"
                            FontWeight="Bold"/>
@@ -58,11 +154,16 @@
                            Text="Stad"
                            FontWeight="Bold"/>
 
+                <TextBlock Grid.Column="5"
+                           Text="Åtgärd"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"/>
+
             </Grid>
         </Border>
 
         <!-- Lista med leverantörer -->
-        <ScrollViewer Grid.Row="3">
+        <ScrollViewer Grid.Row="4">
 
             <ItemsControl ItemsSource="{Binding Suppliers}">
 
@@ -75,26 +176,40 @@
                                 BorderThickness="0,0,0,1"
                                 Padding="12">
 
-                            <Grid ColumnDefinitions="2*,2*,2*,3*,2*">
+                            <Grid ColumnDefinitions="2*,2*,2*,3*,2*,90">
 
                                 <TextBlock Text="{Binding Name}"
-                                           TextWrapping="Wrap"/>
+                                           TextWrapping="Wrap"
+                                           VerticalAlignment="Center"/>
 
                                 <TextBlock Grid.Column="1"
                                            Text="{Binding ContactPerson}"
-                                           TextWrapping="Wrap"/>
+                                           TextWrapping="Wrap"
+                                           VerticalAlignment="Center"/>
 
                                 <TextBlock Grid.Column="2"
                                            Text="{Binding Phone}"
-                                           TextWrapping="Wrap"/>
+                                           TextWrapping="Wrap"
+                                           VerticalAlignment="Center"/>
 
                                 <TextBlock Grid.Column="3"
                                            Text="{Binding Email}"
-                                           TextWrapping="Wrap"/>
+                                           TextWrapping="Wrap"
+                                           VerticalAlignment="Center"/>
 
                                 <TextBlock Grid.Column="4"
                                            Text="{Binding City}"
-                                           TextWrapping="Wrap"/>
+                                           TextWrapping="Wrap"
+                                           VerticalAlignment="Center"/>
+
+                                <Button Grid.Column="5"
+                                        Content="Ta bort"
+                                        Background="#B33A3A"
+                                        Foreground="White"
+                                        Padding="12,6"
+                                        HorizontalAlignment="Center"
+                                        Command="{ReflectionBinding $parent[UserControl].DataContext.DeleteSupplierCommand}"
+                                        CommandParameter="{Binding}"/>
 
                             </Grid>
 
