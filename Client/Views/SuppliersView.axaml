@@ -8,7 +8,7 @@
     <Grid RowDefinitions="Auto,Auto,Auto,Auto,*"
           Margin="10">
 
-        <!-- Rubrik -->
+        
         <Grid Grid.Row="0"
               ColumnDefinitions="*,Auto"
               Margin="0,10,0,20">
@@ -26,7 +26,7 @@
                     Padding="16,8"/>
         </Grid>
 
-        <!-- Formulär för ny leverantör -->
+        
         <StackPanel Grid.Row="1" Spacing="8">
 
             <Expander Header="Lägg till leverantör"
@@ -87,7 +87,7 @@
 
             </Expander>
 
-            <!-- Felmeddelande -->
+            
             <TextBlock Text="{Binding ErrorMessage}"
                        Foreground="Red"
                        TextWrapping="Wrap"
@@ -95,7 +95,7 @@
 
         </StackPanel>
 
-        <!-- Bekräfta borttagning -->
+        
         <Border Grid.Row="2"
                 IsVisible="{Binding ShowConfirmation}"
                 Background="#FCE8E6"
@@ -128,7 +128,7 @@
 
         </Border>
 
-        <!-- Kolumnrubriker -->
+        
         <Border Grid.Row="3"
                 Background="#E9DDD3"
                 Padding="12">

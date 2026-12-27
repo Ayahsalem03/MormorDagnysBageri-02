@@ -10,10 +10,10 @@ public class Supplier
     public string? Phone { get; set; }
     public string? Email { get; set; }
 
-    // Foreign key
+    
     public int? AddressId { get; set; }
 
-    // Navigation property
+    
     public Address? Address { get; set; }
     public List<Ingredient> Ingredients { get; set; } = [];
 }
